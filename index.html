@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobLink — Job Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────── -->
+  <nav class="navbar">
+    <a href="#" class="logo" id="logoLink">Job<span>Link</span></a>
+
+    <div class="nav-links" id="navLinks">
+      <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+      <a href="#" class="nav-item" data-section="jobs">Jobs</a>
+      <a href="#" class="nav-item" data-section="saved">
+        Saved <span class="badge" id="savedBadge">0</span>
+      </a>
+      <a href="#" class="nav-item" data-section="applications">Applications</a>
+      <a href="#" class="nav-item" data-section="profile">Profile</a>
+      <a href="#" class="nav-item" data-section="settings">Settings</a>
+      <div class="user-avatar" id="userAvatar">JD</div>
+    </div>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ── Main ───────────────────────────────── -->
+  <main class="container">
+
+    <!-- Dashboard -->
+    <section id="section-dashboard" class="page active">
+      <h1 class="page-title">Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card" style="--accent:#2563eb">
+          <div class="stat-info"><h3>Total Applications</h3><div class="stat-number" id="statApplications">0</div></div>
+          <div class="stat-icon">📋</div>
+        </div>
+        <div class="stat-card" style="--accent:#ef4444">
+          <div class="stat-info"><h3>Saved Jobs</h3><div class="stat-number" id="statSaved">0</div></div>
+          <div class="stat-icon">❤️</div>
+        </div>
+        <div class="stat-card" style="--accent:#f59e0b">
+          <div class="stat-info"><h3>Interviews</h3><div class="stat-number" id="statInterviews">0</div></div>
+          <div class="stat-icon">🗓️</div>
+        </div>
+        <div class="stat-card" style="--accent:#10b981">
+          <div class="stat-info"><h3>Profile Views</h3><div class="stat-number" id="statViews">45</div></div>
+          <div class="stat-icon">👁️</div>
+        </div>
+      </div>
+
+      <!-- Recent activity -->
+      <div class="section-header">
+        <h2 class="sub-title">Recent Applications</h2>
+        <a href="#" class="link-all" data-section="applications">View All →</a>
+      </div>
+      <div class="applications-list" id="recentList">
+        <p class="empty-state">No applications yet. <a href="#" data-section="jobs">Browse jobs →</a></p>
+      </div>
+
+      <div class="flow-diagram">
+        <h2 class="flow-title">How JobLink Works</h2>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="step-num">1</span>Browse Jobs</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-num">2</span>Save Favourites</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-num">3</span>Apply</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-num">4</span>Track Status</div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><span class="step-num">5</span>Get Hired</div>
+        </div>
+        <p class="flow-tagline">"Connecting talent with opportunity — simple, fast, efficient."</p>
+      </div>
+    </section>
+
+    <!-- Jobs -->
+    <section id="section-jobs" class="page">
+      <div class="section-header">
+        <h2 class="page-title">Browse Jobs</h2>
+        <div class="search-bar">
+          <input type="text" id="jobSearch" placeholder="Search title, company, skill…" />
+        </div>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Full-time">Full-time</button>
+        <button class="filter-btn" data-filter="Contract">Contract</button>
+        <button class="filter-btn" data-filter="Remote">Remote</button>
+      </div>
+      <div class="jobs-grid" id="jobsGrid"></div>
+    </section>
+
+    <!-- Saved -->
+    <section id="section-saved" class="page">
+      <div class="section-header"><h2 class="page-title">Saved Jobs</h2></div>
+      <div class="jobs-grid" id="savedGrid"></div>
+      <p class="empty-state" id="savedEmpty" style="display:none">No saved jobs yet — heart a job to save it!</p>
+    </section>
+
+    <!-- Applications -->
+    <section id="section-applications" class="page">
+      <div class="section-header"><h2 class="page-title">Application Tracker</h2></div>
+      <div class="applications-list" id="applicationsList"></div>
+      <p class="empty-state" id="appsEmpty" style="display:none">No applications yet. <a href="#" data-section="jobs">Browse jobs →</a></p>
+    </section>
+
+    <!-- Profile -->
+    <section id="section-profile" class="page">
+      <div class="section-header">
+        <h2 class="page-title">My Profile</h2>
+        <button class="btn btn-outline" id="editProfileBtn">Edit in Settings</button>
+      </div>
+      <div class="profile-container">
+        <div class="profile-sidebar">
+          <div class="profile-avatar-large" id="profileAvatarLarge">JD</div>
+          <div class="profile-name"  id="profileName">John Doe</div>
+          <div class="profile-role"  id="profileRole">Frontend Developer</div>
+          <div class="profile-email" id="profileEmail">john.doe@email.com</div>
+        </div>
+        <div class="profile-content">
+          <h3 class="content-heading">About</h3>
+          <p id="profileAbout" class="profile-about">Update your profile in Settings.</p>
+          <h3 class="content-heading" style="margin-top:1.5rem">Skills</h3>
+          <div class="skills-list" id="skillsList">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">HTML/CSS</span>
+            <span class="skill-tag">Node.js</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings -->
+    <section id="section-settings" class="page">
+      <div class="section-header"><h2 class="page-title">Account Settings</h2></div>
+      <div class="settings-form">
+        <div class="form-group">
+          <label for="settingName">Full Name</label>
+          <input type="text" id="settingName" placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="settingEmail">Email</label>
+          <input type="email" id="settingEmail" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label for="settingRole">Job Title</label>
+          <input type="text" id="settingRole" placeholder="e.g. Frontend Developer" />
+        </div>
+        <div class="form-group">
+          <label for="settingAbout">About</label>
+          <textarea id="settingAbout" rows="3" placeholder="Brief bio…"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="settingSkills">Skills <small>(comma separated)</small></label>
+          <input type="text" id="settingSkills" placeholder="React, Node.js, Figma…" />
+        </div>
+        <button class="btn btn-primary btn-full" id="saveSettingsBtn">Save Settings</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Apply Modal ─────────────────────────── -->
+  <div class="modal-overlay" id="applyModal">
+    <div class="modal">
+      <button class="modal-close" id="applyModalClose">✕</button>
+      <h2 class="modal-title">Apply for <span id="applyJobTitle"></span></h2>
+      <p class="modal-subtitle" id="applyJobCompany"></p>
+      <div class="form-group">
+        <label>Cover Letter</label>
+        <textarea id="coverLetter" rows="5" placeholder="Write a brief cover letter…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Portfolio / Resume URL</label>
+        <input type="url" id="resumeLink" placeholder="https://your-portfolio.com" />
+      </div>
+      <button class="btn btn-primary btn-full" id="submitApplicationBtn">Submit Application</button>
+    </div>
+  </div>
+
+  <!-- ── Detail Modal ────────────────────────── -->
+  <div class="modal-overlay" id="detailModal">
+    <div class="modal modal-wide">
+      <button class="modal-close" id="detailModalClose">✕</button>
+      <h2 class="modal-title" id="detailTitle"></h2>
+      <p class="modal-subtitle" id="detailCompany"></p>
+      <div class="detail-meta" id="detailMeta"></div>
+      <p class="detail-description" id="detailDesc"></p>
+      <div class="detail-tags" id="detailTags"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="detailApplyBtn">Apply Now</button>
+        <button class="btn btn-outline" id="detailSaveBtn">❤️ Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Toast ───────────────────────────────── -->
+  <div class="toast" id="toast">
+    <span class="toast-icon" id="toastIcon">✓</span>
+    <span id="toastText">Done!</span>
+  </div>
+
+  <!-- ── Footer ──────────────────────────────── -->
+  <footer class="footer">
+    <p>© 2026 JobLink. All rights reserved. Connecting talent with opportunity.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
